@@ -45,7 +45,7 @@ sehingga pengguna bisa melihat hasilnya sebelum menekan **=**.
 -   **Language:** C#
 -   **Framework:** Windows Forms
 -   **IDE:** Visual Studio 2022
--   **.NET:** .NET 8.0 (`net8.0-windows`)
+-   **.NET:** .NET 8.0
 
 ## Struktur Project
 
@@ -73,7 +73,7 @@ Saat aplikasi dijalankan, tampilan terbagi menjadi dua bagian:
 -   **Kiri:** layar hasil, tombol fungsi ilmiah, dan keypad angka
 -   **Kanan:** panel riwayat perhitungan
 
-<!-- Sisipkan screenshot: 01-tampilan-awal -->
+<img width="802" height="753" alt="Screenshot 2026-12-02 102338" src="https://github.com/user-attachments/assets/29a4a9ad-3f09-474f-946d-2eb77ad4a359" />
 
 ------------------------------------------------------------------------
 
@@ -84,7 +84,7 @@ ditampilkan di bagian atas layar, dan hasilnya ditampilkan dengan huruf besar.
 
 Contoh: `12 + 8 × 2` → **28** (perkalian dikerjakan lebih dulu).
 
-<!-- Sisipkan screenshot: 02-operasi-dasar -->
+<img width="795" height="760" alt="Screenshot 2026-12-02 102405" src="https://github.com/user-attachments/assets/c14865c2-c818-4f3a-a868-a65f4ad5c95e" />
 
 ------------------------------------------------------------------------
 
@@ -94,7 +94,7 @@ Selama ekspresi diketik, hasil sementara muncul dengan warna abu-abu.
 Setelah **=** ditekan, hasil ditampilkan dengan warna gelap dan masuk ke
 riwayat.
 
-<!-- Sisipkan screenshot: 03-pratinjau -->
+<img width="796" height="752" alt="Screenshot 2026-12-02 102424" src="https://github.com/user-attachments/assets/e0effd99-10ce-478d-80ca-8ae9f329693b" />
 
 ------------------------------------------------------------------------
 
@@ -116,7 +116,7 @@ Contoh: `sin(30)` pada mode **DEG** → **0.5**
 
 Kurung yang belum ditutup akan ditutup otomatis saat menekan **=**.
 
-<!-- Sisipkan screenshot: 04-fungsi-ilmiah -->
+<img width="525" height="750" alt="Screenshot 2026-12-02 102459" src="https://github.com/user-attachments/assets/0eab059a-2449-45c8-83d0-8ff3e883a5f9" />
 
 ------------------------------------------------------------------------
 
@@ -132,7 +132,7 @@ merah, tanpa membuka jendela pop-up.
 | `log(0)`   | log butuh bilangan > 0   |
 | `tan(90)`  | tan tidak terdefinisi    |
 
-<!-- Sisipkan screenshot: 05-validasi -->
+<img width="526" height="760" alt="Screenshot 2026-12-02 102509" src="https://github.com/user-attachments/assets/db85f45d-4259-4d0a-bce2-0c709e76f9c9" />
 
 ------------------------------------------------------------------------
 
@@ -145,7 +145,7 @@ terbaru di urutan teratas.
     perhitungan berikutnya
 -   Tombol **Hapus** mengosongkan seluruh riwayat
 
-<!-- Sisipkan screenshot: 06-riwayat -->
+<img width="257" height="702" alt="Screenshot 2026-12-02 102521" src="https://github.com/user-attachments/assets/a8ca00ec-a2e4-4ab8-84fb-92d7184264da" />
 
 ------------------------------------------------------------------------
 
