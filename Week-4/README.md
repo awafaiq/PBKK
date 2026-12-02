@@ -81,7 +81,7 @@ Saat aplikasi dijalankan, jendela terbagi menjadi dua bagian:
 Jumlah mahasiswa terdaftar ditampilkan di pojok kanan atas. Aplikasi sudah
 berisi dua data contoh.
 
-<!-- Sisipkan screenshot: 01-tampilan-awal -->
+<img width="1401" height="911" alt="Screenshot 2026-12-02 114159" src="https://github.com/user-attachments/assets/63ab819b-75a7-42ed-b6e0-6740afc3f13e" />
 
 ------------------------------------------------------------------------
 
@@ -94,7 +94,7 @@ Formulir dibagi menjadi dua bagian:
 
 Setelah semua kolom diisi dan pernyataan dicentang, klik **Daftarkan**.
 
-<!-- Sisipkan screenshot: 02-isi-formulir -->
+<img width="501" height="760" alt="Screenshot 2026-12-02 114312" src="https://github.com/user-attachments/assets/f6d35bfa-4a2d-442e-9428-2cd7579013a1" />
 
 ------------------------------------------------------------------------
 
@@ -116,7 +116,7 @@ pesannya langsung hilang begitu kolom diperbaiki.
 Kolom NIM hanya menerima ketikan angka, dan kalender tanggal lahir tidak
 mengizinkan tanggal setelah hari ini.
 
-<!-- Sisipkan screenshot: 03-validasi -->
+<img width="507" height="752" alt="Screenshot 2026-12-02 114535" src="https://github.com/user-attachments/assets/9ea19e1b-28bd-444d-89a0-3dc9bf4810e2" />
 
 ------------------------------------------------------------------------
 
@@ -125,7 +125,7 @@ mengizinkan tanggal setelah hari ini.
 Jika semua data valid, muncul pesan hijau di bawah formulir. Data baru langsung
 masuk ke tabel dan disorot, lalu formulir dikosongkan kembali.
 
-<!-- Sisipkan screenshot: 04-berhasil -->
+<img width="1371" height="836" alt="Screenshot 2026-12-02 114331" src="https://github.com/user-attachments/assets/7c2b27ed-ae83-46af-be7f-ca31c7e31f49" />
 
 ------------------------------------------------------------------------
 
@@ -136,7 +136,7 @@ baris tersebut: **email**, **alamat**, dan **umur**.
 
 Kolom **Angkatan** terisi otomatis dari digit ke-5 dan ke-6 NIM.
 
-<!-- Sisipkan screenshot: 05-detail -->
+<img width="860" height="748" alt="Screenshot 2026-12-02 114348" src="https://github.com/user-attachments/assets/bb52b925-bbe5-47a0-8c3c-607f157069d3" />
 
 ------------------------------------------------------------------------
 
@@ -146,7 +146,7 @@ Ketik kata kunci di kotak pencarian. Tabel langsung menyaring data berdasarkan
 **NIM**, **nama**, atau **program studi**, dan keterangan di bawah judul
 tabel menampilkan jumlah data yang cocok.
 
-<!-- Sisipkan screenshot: 06-pencarian -->
+<img width="867" height="760" alt="Screenshot 2026-12-02 114407" src="https://github.com/user-attachments/assets/2748db3b-f555-4941-8799-519b512f124a" />
 
 ------------------------------------------------------------------------
 
@@ -155,7 +155,9 @@ tabel menampilkan jumlah data yang cocok.
 Pilih baris pada tabel, lalu klik **Hapus Terpilih**. Aplikasi meminta
 konfirmasi terlebih dahulu sebelum data dihapus.
 
-<!-- Sisipkan screenshot: 07-konfirmasi-hapus -->
+<img width="1367" height="757" alt="Screenshot 2026-12-02 114427" src="https://github.com/user-attachments/assets/68e8c273-99d3-4347-91b5-e70fb6de8b32" />
+
+<img width="1372" height="762" alt="Screenshot 2026-12-02 114431" src="https://github.com/user-attachments/assets/d3de6bc4-ef78-465f-8696-fdf761ed5c4d" />
 
 ------------------------------------------------------------------------
 
@@ -182,28 +184,3 @@ F5
 atau tombol **Start** pada Visual Studio.
 
 ------------------------------------------------------------------------
-
-# Catatan
-
-**XAML dan code-behind.** `JendelaPendaftaran.xaml` hanya berisi tampilan,
-sedangkan `JendelaPendaftaran.xaml.cs` berisi perilakunya. Keduanya terhubung
-melalui `x:Class`. Komponen yang diberi `x:Name` (mis. `txtNim`) dapat dipakai
-langsung sebagai variabel di C#.
-
-**Resource dan Style.** Warna dan gaya didefinisikan sekali di `Gaya.xaml`,
-lalu dipakai ulang dengan `{StaticResource ...}`. Bingkai merah pada kolom
-yang salah dipicu dari kode dengan `Tag = "error"` dan sebuah `Trigger` di style
-`TextBox`.
-
-**ObservableCollection.** Data disimpan dalam `ObservableCollection<Mahasiswa>`
-yang otomatis memberi tahu `DataGrid` setiap ada perubahan, sehingga tabel
-ter-update tanpa refresh manual.
-
-**Data binding.** Kolom tabel memakai `{Binding Nama}` sehingga isi sel diambil
-langsung dari properti objek `Mahasiswa`.
-
-**ICollectionView.** Pencarian memakai `Filter` pada `ICollectionView`. Data
-asli tidak berubah, hanya tampilannya yang disaring.
-
-Data disimpan di memori selama aplikasi berjalan, sehingga data akan hilang
-ketika aplikasi ditutup.
