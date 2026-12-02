@@ -1,0 +1,245 @@
+<Window x:Class="PendaftaranMahasiswa.JendelaPendaftaran"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pendaftaran Mahasiswa"
+        Width="1140" Height="740" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BrushLatar}"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Pendaftaran Mahasiswa"
+                           FontSize="22" FontWeight="Bold"
+                           Foreground="{StaticResource BrushTeks}" />
+                <TextBlock Text="Daftarkan mahasiswa baru dan kelola datanya dalam satu jendela"
+                           Margin="0,3,0,0"
+                           Foreground="{StaticResource BrushTeksRedup}" />
+            </StackPanel>
+
+            <Border Grid.Column="1"
+                    Background="{StaticResource BrushUtamaMuda}"
+                    CornerRadius="16" Padding="14,6"
+                    VerticalAlignment="Center">
+                <TextBlock x:Name="txtTotal"
+                           Text="0 mahasiswa terdaftar"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource BrushUtama}" />
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="380" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Kartu}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="250" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Daftar Mahasiswa" Style="{StaticResource JudulKartu}" />
+                            <TextBlock x:Name="txtInfoTabel"
+                                       Text="Pilih baris untuk melihat detail"
+                                       FontSize="12" Margin="0,2,0,0"
+                                       Foreground="{StaticResource BrushTeksRedup}" />
+                        </StackPanel>
+
+                        <Grid Grid.Column="1">
+                            <TextBox x:Name="txtCari" TextChanged="TxtCari_TextChanged" />
+                            <TextBlock Text="Cari NIM, nama, atau prodi…"
+                                       Margin="11,0,0,0" VerticalAlignment="Center"
+                                       Foreground="{StaticResource BrushPlaceholder}"
+                                       IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=txtCari}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,16,0,0">
+                        <DataGrid x:Name="dgMahasiswa" SelectionChanged="DgMahasiswa_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="NIM" Binding="{Binding Nim, Mode=OneWay}" Width="110" />
+                                <DataGridTextColumn Header="Nama" Binding="{Binding Nama, Mode=OneWay}" Width="1.3*" />
+                                <DataGridTextColumn Header="Program Studi" Binding="{Binding Prodi, Mode=OneWay}" Width="*" />
+                                <DataGridTextColumn Header="Angkatan" Binding="{Binding Angkatan, Mode=OneWay}" Width="82" />
+                                <DataGridTextColumn Header="L/P" Binding="{Binding JenisKelamin, Mode=OneWay}" Width="90" />
+                                <DataGridTextColumn Header="Tgl Lahir" Binding="{Binding TanggalLahirTeks, Mode=OneWay}" Width="105" />
+                            </DataGrid.Columns>
+
+                            <DataGrid.RowDetailsTemplate>
+                                <DataTemplate>
+                                    <Border Background="#FAFBFC"
+                                            BorderBrush="{StaticResource BrushGaris}" BorderThickness="0,1,0,0"
+                                            Padding="12,9">
+                                        <StackPanel>
+                                            <TextBlock>
+                                                <Run Text="Email" Foreground="{StaticResource BrushTeksRedup}" />
+                                                <Run Text="   " />
+                                                <Run Text="{Binding Email, Mode=OneWay}" />
+                                            </TextBlock>
+                                            <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+                                                <Run Text="Alamat" Foreground="{StaticResource BrushTeksRedup}" />
+                                                <Run Text=" " />
+                                                <Run Text="{Binding Alamat, Mode=OneWay}" />
+                                            </TextBlock>
+                                            <TextBlock Margin="0,4,0,0">
+                                                <Run Text="Umur" Foreground="{StaticResource BrushTeksRedup}" />
+                                                <Run Text="    " />
+                                                <Run Text="{Binding Umur, Mode=OneWay}" />
+                                                <Run Text="tahun" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGrid.RowDetailsTemplate>
+                        </DataGrid>
+
+                        <TextBlock x:Name="txtKosong"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   TextAlignment="Center" TextWrapping="Wrap" MaxWidth="320"
+                                   Foreground="{StaticResource BrushPlaceholder}"
+                                   Visibility="Collapsed" />
+                    </Grid>
+
+                    <Grid Grid.Row="2" Margin="0,14,0,0">
+                        <Button x:Name="btnHapus"
+                                Content="Hapus Terpilih"
+                                Style="{StaticResource TombolBahaya}"
+                                HorizontalAlignment="Right"
+                                IsEnabled="False"
+                                Click="BtnHapus_Click" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Kartu}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="20,20,20,4">
+                        <StackPanel>
+                            <TextBlock Text="Formulir Pendaftaran" Style="{StaticResource JudulKartu}" />
+                            <TextBlock Text="Semua kolom wajib diisi"
+                                       FontSize="12" Margin="0,2,0,0"
+                                       Foreground="{StaticResource BrushTeksRedup}" />
+
+                            <TextBlock Text="DATA DIRI" Style="{StaticResource JudulBagian}" />
+
+                            <TextBlock Text="NIM" Style="{StaticResource LabelInput}" />
+                            <TextBox x:Name="txtNim" MaxLength="10" PreviewTextInput="TxtNim_PreviewTextInput" />
+                            <TextBlock x:Name="errNim" Style="{StaticResource PesanError}" />
+
+                            <TextBlock Text="Nama Lengkap" Style="{StaticResource LabelInput}" />
+                            <TextBox x:Name="txtNama" MaxLength="80" />
+                            <TextBlock x:Name="errNama" Style="{StaticResource PesanError}" />
+
+                            <TextBlock Text="Jenis Kelamin" Style="{StaticResource LabelInput}" />
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="rbLaki" Content="Laki-laki" GroupName="JenisKelamin" />
+                                <RadioButton x:Name="rbPerempuan" Content="Perempuan" GroupName="JenisKelamin" />
+                            </StackPanel>
+                            <TextBlock x:Name="errJenisKelamin" Style="{StaticResource PesanError}" />
+
+                            <TextBlock Text="Tanggal Lahir" Style="{StaticResource LabelInput}" />
+                            <DatePicker x:Name="dpTanggalLahir" />
+                            <TextBlock x:Name="errTanggalLahir" Style="{StaticResource PesanError}" />
+
+                            <TextBlock Text="AKADEMIK &amp; KONTAK" Style="{StaticResource JudulBagian}" />
+
+                            <TextBlock Text="Program Studi" Style="{StaticResource LabelInput}" />
+                            <ComboBox x:Name="cmbProdi">
+                                <ComboBoxItem Content="Teknik Informatika" />
+                                <ComboBoxItem Content="Sistem Informasi" />
+                                <ComboBoxItem Content="Teknologi Informasi" />
+                                <ComboBoxItem Content="Teknik Komputer" />
+                                <ComboBoxItem Content="Teknik Elektro" />
+                            </ComboBox>
+                            <TextBlock x:Name="errProdi" Style="{StaticResource PesanError}" />
+
+                            <TextBlock Text="Email" Style="{StaticResource LabelInput}" />
+                            <TextBox x:Name="txtEmail" MaxLength="80" />
+                            <TextBlock x:Name="errEmail" Style="{StaticResource PesanError}" />
+
+                            <TextBlock Text="Alamat" Style="{StaticResource LabelInput}" />
+                            <TextBox x:Name="txtAlamat"
+                                     Height="66" MaxLength="200"
+                                     TextWrapping="Wrap" AcceptsReturn="True"
+                                     VerticalContentAlignment="Top"
+                                     VerticalScrollBarVisibility="Auto" />
+                            <TextBlock x:Name="errAlamat" Style="{StaticResource PesanError}" />
+
+                            <CheckBox x:Name="chkSetuju" Margin="0,18,0,0">
+                                <TextBlock Text="Saya menyatakan data yang diisi sudah benar" TextWrapping="Wrap" />
+                            </CheckBox>
+                            <TextBlock x:Name="errSetuju" Style="{StaticResource PesanError}" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="1"
+                            BorderBrush="{StaticResource BrushGaris}" BorderThickness="0,1,0,0"
+                            Padding="20,14,20,18">
+                        <StackPanel>
+                            <Border x:Name="kotakStatus"
+                                    CornerRadius="6" Padding="12,8" Margin="0,0,0,12"
+                                    Visibility="Collapsed">
+                                <TextBlock x:Name="txtStatus" TextWrapping="Wrap" FontWeight="SemiBold" />
+                            </Border>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" x:Name="btnDaftar"
+                                        Content="Daftarkan"
+                                        Style="{StaticResource TombolUtama}"
+                                        Click="BtnDaftar_Click" />
+                                <Button Grid.Column="2" x:Name="btnReset"
+                                        Content="Reset"
+                                        Style="{StaticResource TombolSekunder}"
+                                        Click="BtnReset_Click" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

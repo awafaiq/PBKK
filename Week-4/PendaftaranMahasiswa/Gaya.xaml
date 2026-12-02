@@ -1,0 +1,210 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="BrushUtama" Color="#18446E" />
+    <SolidColorBrush x:Key="BrushUtamaMuda" Color="#E6EEF6" />
+    <SolidColorBrush x:Key="BrushLatar" Color="#F3F5F8" />
+    <SolidColorBrush x:Key="BrushKartu" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BrushGaris" Color="#E1E5EB" />
+    <SolidColorBrush x:Key="BrushTeks" Color="#1F2937" />
+    <SolidColorBrush x:Key="BrushTeksRedup" Color="#6B7280" />
+    <SolidColorBrush x:Key="BrushPlaceholder" Color="#9CA3AF" />
+    <SolidColorBrush x:Key="BrushError" Color="#DC2626" />
+
+    <Style x:Key="Kartu" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource BrushKartu}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushGaris}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style x:Key="JudulKartu" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTeks}" />
+    </Style>
+
+    <Style x:Key="JudulBagian" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource BrushUtama}" />
+        <Setter Property="Margin" Value="0,18,0,2" />
+    </Style>
+
+    <Style x:Key="LabelInput" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTeks}" />
+        <Setter Property="Margin" Value="0,10,0,5" />
+    </Style>
+
+    <Style x:Key="PesanError" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Foreground" Value="{StaticResource BrushError}" />
+        <Setter Property="Margin" Value="0,4,0,0" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Visibility" Value="Collapsed" />
+    </Style>
+
+    <Style TargetType="TextBox">
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="Padding" Value="9,7" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTeks}" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="#D1D7DF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="bingkai"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bingkai" Property="BorderBrush" Value="#AEB8C5" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="bingkai" Property="BorderBrush" Value="{StaticResource BrushUtama}" />
+                        </Trigger>
+                        <Trigger Property="Tag" Value="error">
+                            <Setter TargetName="bingkai" Property="BorderBrush" Value="{StaticResource BrushError}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="Padding" Value="9,7" />
+    </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="Padding" Value="6,5" />
+    </Style>
+
+    <Style TargetType="RadioButton">
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTeks}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,22,0" />
+    </Style>
+
+    <Style TargetType="CheckBox">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTeks}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="TombolDasar" TargetType="Button">
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="18,9" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="latar"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="latar" Property="Opacity" Value="0.88" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="latar" Property="Opacity" Value="0.75" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="latar" Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TombolUtama" TargetType="Button" BasedOn="{StaticResource TombolDasar}">
+        <Setter Property="Background" Value="{StaticResource BrushUtama}" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style x:Key="TombolSekunder" TargetType="Button" BasedOn="{StaticResource TombolDasar}">
+        <Setter Property="Background" Value="#EDF0F4" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTeks}" />
+    </Style>
+
+    <Style x:Key="TombolBahaya" TargetType="Button" BasedOn="{StaticResource TombolDasar}">
+        <Setter Property="Background" Value="#FDECEC" />
+        <Setter Property="Foreground" Value="#B91C1C" />
+    </Style>
+
+    <Style TargetType="DataGrid">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="RowBackground" Value="White" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTeks}" />
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="CanUserDeleteRows" Value="False" />
+        <Setter Property="CanUserResizeRows" Value="False" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BrushGaris}" />
+        <Setter Property="MinRowHeight" Value="36" />
+        <Setter Property="RowDetailsVisibilityMode" Value="VisibleWhenSelected" />
+    </Style>
+
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="#F7F8FA" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTeksRedup}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Padding" Value="10,9" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushGaris}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+
+    <Style TargetType="DataGridRow">
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#F6F8FA" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="DataGridCell">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="{TemplateBinding Background}" Padding="10,0">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource BrushUtamaMuda}" />
+                <Setter Property="Foreground" Value="{StaticResource BrushTeks}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>
