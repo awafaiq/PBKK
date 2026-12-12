@@ -1,6 +1,4 @@
-# Manajemen Data Mahasiswa
-
-Tugas Pertemuan 5 — Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
+Tugas Pertemuan 5 - Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
 
 ## Identitas
 
@@ -49,12 +47,6 @@ Statistik jumlah mahasiswa dihitung langsung dari database.
 
 ## Arsitektur MVVM
 
-``` text
-View (XAML) ──Binding / Command──► ViewModel ──panggil──► Repository (ADO.NET) ──► SQL Server
-     ▲                                  │
-     └────────── PropertyChanged ───────┘
-```
-
 | Lapisan        | File                        | Tugas                                                        |
 |----------------|-----------------------------|--------------------------------------------------------------|
 | **Model**      | `Mahasiswa`, `RingkasanStatistik` | Hanya berisi data, tidak mengenal UI maupun database   |
@@ -71,24 +63,24 @@ ManajemenMahasiswa/
 ├── .gitignore
 └── ManajemenMahasiswa/
     ├── ManajemenMahasiswa.csproj
-    ├── App.xaml / App.xaml.cs          # titik awal, inisialisasi database
+    ├── App.xaml / App.xaml.cs
     ├── Models/
     │   ├── Mahasiswa.cs
     │   └── RingkasanStatistik.cs
     ├── Data/
-    │   ├── KoneksiDatabase.cs          # connection string, pembuatan DB & tabel
-    │   └── MahasiswaRepository.cs      # query ADO.NET (CRUD, cari, statistik)
+    │   ├── KoneksiDatabase.cs
+    │   └── MahasiswaRepository.cs
     ├── ViewModels/
-    │   ├── ViewModelDasar.cs           # INotifyPropertyChanged
-    │   ├── PerintahRelay.cs            # ICommand
+    │   ├── ViewModelDasar.cs
+    │   ├── PerintahRelay.cs
     │   └── JendelaUtamaViewModel.cs
     ├── Layanan/
     │   ├── ILayananDialog.cs
-    │   └── LayananDialog.cs            # dialog konfirmasi hapus
+    │   └── LayananDialog.cs
     ├── Views/
     │   └── JendelaUtama.xaml / .cs
     └── Tema/
-        └── Gaya.xaml                   # warna dan style komponen
+        └── Gaya.xaml
 ```
 
 ## Rancangan Database
@@ -115,7 +107,7 @@ Saat aplikasi dibuka, data mahasiswa dimuat dari SQL Server. Bagian atas
 menampilkan statistik total, jumlah laki-laki dan perempuan, serta sebaran per
 jurusan. Di bawahnya terdapat tabel data (kiri) dan formulir (kanan).
 
-<!-- Sisipkan screenshot: 01-tampilan-awal -->
+<img width="1472" height="975" alt="Screenshot 2026-12-12 094632" src="https://github.com/user-attachments/assets/576bcc7a-e372-4e92-b120-f683c3f1bba2" />
 
 ------------------------------------------------------------------------
 
@@ -123,7 +115,7 @@ jurusan. Di bawahnya terdapat tabel data (kiri) dan formulir (kanan).
 
 Isi NIM, nama, jurusan, jenis kelamin, dan email, lalu klik **Tambah**.
 
-<!-- Sisipkan screenshot: 02-isi-form -->
+<img width="481" height="683" alt="Screenshot 2026-12-12 094730" src="https://github.com/user-attachments/assets/01cb2c00-d24b-47d0-9f70-2274043da78b" />
 
 ------------------------------------------------------------------------
 
@@ -139,7 +131,7 @@ dan data tidak disimpan. Pesan hilang begitu kolomnya diperbaiki.
 | NIM sudah ada           | NIM sudah terdaftar.                       |
 | Email tidak valid       | Format email tidak valid                   |
 
-<!-- Sisipkan screenshot: 03-validasi -->
+<img width="491" height="668" alt="Screenshot 2026-12-12 094806" src="https://github.com/user-attachments/assets/90415725-a9a8-410a-91ba-7f04da423620" />
 
 ------------------------------------------------------------------------
 
@@ -148,7 +140,7 @@ dan data tidak disimpan. Pesan hilang begitu kolomnya diperbaiki.
 Data baru langsung muncul di tabel, statistik ikut diperbarui, dan muncul
 pesan hijau di bawah formulir.
 
-<!-- Sisipkan screenshot: 04-berhasil-tambah -->
+<img width="1440" height="670" alt="Screenshot 2026-12-12 094746" src="https://github.com/user-attachments/assets/f8fae5a3-d030-400e-87a8-35b4982f8a95" />
 
 ------------------------------------------------------------------------
 
@@ -158,9 +150,9 @@ Klik salah satu baris pada tabel. Formulir berpindah ke **mode ubah** dan terisi
 data mahasiswa tersebut. Ubah datanya, lalu klik **Ubah**. Klik **Batal** untuk
 kembali ke mode tambah.
 
-<!-- Sisipkan screenshot: 05-mode-ubah -->
+<img width="1442" height="682" alt="Screenshot 2026-12-12 094855" src="https://github.com/user-attachments/assets/16eda214-63fc-41ba-a130-5906b915168d" />
 
-<!-- Sisipkan screenshot: 06-berhasil-ubah -->
+<img width="1443" height="700" alt="Screenshot 2026-12-12 094909" src="https://github.com/user-attachments/assets/756dd705-9f05-4959-b122-560bdb03014e" />
 
 ------------------------------------------------------------------------
 
@@ -170,7 +162,7 @@ Ketik kata kunci pada kotak pencarian. Tabel langsung tersaring berdasarkan NIM,
 nama, jurusan, atau email, dan keterangan di bawah judul tabel menampilkan
 jumlah data yang cocok.
 
-<!-- Sisipkan screenshot: 07-pencarian -->
+<img width="967" height="698" alt="Screenshot 2026-12-12 094920" src="https://github.com/user-attachments/assets/7cd87f74-a565-4356-834f-52ca1f900d50" />
 
 ------------------------------------------------------------------------
 
@@ -179,7 +171,9 @@ jumlah data yang cocok.
 Pilih baris, lalu klik **Hapus**. Aplikasi meminta konfirmasi sebelum data
 dihapus dari database.
 
-<!-- Sisipkan screenshot: 08-konfirmasi-hapus -->
+<img width="1455" height="690" alt="Screenshot 2026-12-12 094946" src="https://github.com/user-attachments/assets/fb08d596-ffbd-4b38-b92a-cc827392996f" />
+
+<img width="1442" height="691" alt="Screenshot 2026-12-12 094958" src="https://github.com/user-attachments/assets/18fd9bb2-3dde-4141-9424-51ddfdb5d740" />
 
 ------------------------------------------------------------------------
 
@@ -192,7 +186,7 @@ Data yang dikelola aplikasi tersimpan di tabel `dbo.Mahasiswa` pada database
 sqlcmd -S "(localdb)\MSSQLLocalDB" -E -Q "SELECT * FROM DataMahasiswaDB.dbo.Mahasiswa"
 ```
 
-<!-- Sisipkan screenshot: 09-data-sql-server -->
+<img width="1017" height="236" alt="Screenshot 2026-12-12 095109" src="https://github.com/user-attachments/assets/87a7a626-a7dc-414d-806d-51b9087ad4b2" />
 
 ------------------------------------------------------------------------
 
@@ -225,21 +219,4 @@ ubah nilai `Server` di `Data/KoneksiDatabase.cs`, contoh `localhost\SQLEXPRESS`.
 
 # Catatan
 
-**MVVM.** `JendelaUtama.xaml` tidak memiliki event handler. Setiap kolom form
-terhubung ke properti ViewModel dengan `{Binding}`, dan setiap tombol terhubung
-ke `Command`. Code-behind hanya berisi pengaturan `DataContext`.
-
-**INotifyPropertyChanged.** `ViewModelDasar` memberi tahu View setiap kali nilai
-properti berubah, sehingga tampilan ter-update otomatis tanpa mengakses kontrol
-UI dari kode.
-
-**ICommand.** `PerintahRelay` menghubungkan tombol ke method ViewModel. Tombol
-**Ubah** dan **Hapus** hanya aktif dan terlihat saat ada data yang dipilih.
-
-**Dialog tanpa melanggar MVVM.** ViewModel tidak memanggil `MessageBox` secara
-langsung, melainkan melalui interface `ILayananDialog`. Dengan begitu ViewModel
-tetap terpisah dari UI dan mudah diuji.
-
-**ADO.NET dengan parameter.** Semua query memakai parameter (`@Nim`, `@Nama`, …)
-untuk mencegah SQL Injection. NIM juga dijaga dengan constraint `UNIQUE` di
-database sebagai lapisan kedua jika validasi aplikasi terlewati.
+-
