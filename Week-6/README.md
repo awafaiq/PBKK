@@ -13,10 +13,10 @@ Tugas Pertemuan 6 - Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
 Tugas ini terdiri dari dua praktikum berurutan dengan studi kasus
 **Kartu Rencana Studi (KRS)**, yaitu pengambilan mata kuliah oleh mahasiswa:
 
-1.  **Praktikum 1:** membangun database relasional `KrsMahasiswaDB` di
+1.  Membangun database relasional `KrsMahasiswaDB` di
     **SQL Server** lengkap dengan relasi, constraint, view, data contoh, dan
     query pengujian.
-2.  **Praktikum 2:** membuat aplikasi desktop **WPF (.NET 8)** yang membaca data
+2.  Membuat aplikasi desktop **WPF (.NET 8)** yang membaca data
     dari database tersebut menggunakan **ADO.NET** dan menampilkannya pada
     `DataGrid`, dengan pola **MVVM**.
 
