@@ -1,6 +1,4 @@
-# Landing Page Aplikasi E-Commerce ShopEase
-
-Tugas Pertemuan 10 — Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
+Tugas Pertemuan 10 - Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
 
 ## Identitas
 
@@ -10,11 +8,7 @@ Tugas Pertemuan 10 — Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
 
 ## Tentang Tugas
 
-Membuat landing page toko online **ShopEase** (versi kami menjual merch anime & gacha:
-figure, akrilik stand, plushie, poster, pin) menggunakan **CodeIgniter 3** dengan
-memodifikasi tiga bagian utama framework: **routing**, **controller**, dan
-**view**. Pada tahap ini data katalog masih disimpan di model dalam bentuk array,
-sehingga aplikasi belum membutuhkan database.
+Membuat landing page toko online **ShopEase** menggunakan **CodeIgniter 3** dengan memodifikasi tiga bagian utama framework: **routing**, **controller**, dan **view**. Pada tahap ini data katalog masih disimpan di model dalam bentuk array, sehingga aplikasi belum membutuhkan database.
 
 ## Fitur
 
@@ -30,7 +24,6 @@ sehingga aplikasi belum membutuhkan database.
 - **Keranjang belanja** berbasis session: tambah, ubah jumlah, hapus, kosongkan,
   maksimal 5 pcs per produk, dan notifikasi setelah menambah produk.
 - **Halaman informasi** (tentang, cara pesan, FAQ) yang dilayani satu method.
-- **Halaman 404** buatan sendiri lewat `404_override`.
 - Semua aksi yang mengubah keranjang memakai **POST + CSRF**.
 
 ## Teknologi yang Digunakan
@@ -124,43 +117,43 @@ sederhana per kategori, sehingga tidak memakai gambar karakter berlisensi.
 
 ### 1. Landing page
 
-<!-- Sisipkan screenshot: 01-landing -->
+<img width="2540" height="701" alt="Screenshot 2026-12-13 163528" src="https://github.com/user-attachments/assets/e6eb3433-9f80-4b19-8d56-d38cd2ceadcf" />
 
 ### 2. Kategori + filter & urutan
 
-<!-- Sisipkan screenshot: 02-kategori -->
+<img width="2557" height="698" alt="Screenshot 2026-12-13 163539" src="https://github.com/user-attachments/assets/11094c6b-f8ff-4522-9560-96a77764ec44" />
 
 ### 3. Halaman pre-order
 
-<!-- Sisipkan screenshot: 03-preorder -->
+<img width="1185" height="697" alt="image" src="https://github.com/user-attachments/assets/9ab72c23-0b5c-44d8-b191-27947632ccea" />
 
 ### 4. Pencarian
 
-<!-- Sisipkan screenshot: 04-cari -->
+<img width="2557" height="702" alt="Screenshot 2026-12-13 163616" src="https://github.com/user-attachments/assets/f26c450b-f62b-4b87-b789-0b3691c188e3" />
 
 ### 5. Pencarian tanpa hasil
 
-<!-- Sisipkan screenshot: 05-cari-kosong -->
+<img width="2557" height="468" alt="Screenshot 2026-12-13 163628" src="https://github.com/user-attachments/assets/b10a4229-35e0-43d6-9e63-22cf1d24648c" />
 
 ### 6. Detail produk
 
-<!-- Sisipkan screenshot: 06-detail -->
+<img width="1162" height="567" alt="Screenshot 2026-12-13 163647" src="https://github.com/user-attachments/assets/23a794e8-5073-4666-905a-eb4daf57db9c" />
 
 ### 7. Notifikasi tambah ke keranjang
 
-<!-- Sisipkan screenshot: 07-notif-keranjang -->
+<img width="557" height="72" alt="Screenshot 2026-12-13 163732" src="https://github.com/user-attachments/assets/a7509e8d-aea6-4a41-a8fc-d60edac665da" />
 
 ### 8. Keranjang
 
-<!-- Sisipkan screenshot: 08-keranjang -->
+<img width="1138" height="531" alt="Screenshot 2026-12-13 163944" src="https://github.com/user-attachments/assets/a47c141f-71bd-4eb5-91ef-cbf5337553cc" />
 
 ### 9. Halaman informasi (cara pesan / FAQ)
 
-<!-- Sisipkan screenshot: 09-info -->
+<img width="1150" height="545" alt="Screenshot 2026-12-13 163837" src="https://github.com/user-attachments/assets/1bfb64d8-18cc-41dd-a6d3-8413de68848c" />
 
 ### 10. Halaman 404
 
-<!-- Sisipkan screenshot: 10-404 -->
+<img width="1196" height="906" alt="Screenshot 2026-12-13 163858" src="https://github.com/user-attachments/assets/44b47195-c15b-4d60-ba76-eb86969517e1" />
 
 ## Cara Menjalankan
 
@@ -174,18 +167,6 @@ php -S localhost:8080 router.php
 
 Buka `http://localhost:8080`.
 
-Pada `index.php`, baris `error_reporting(-1);` diganti menjadi
-`error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);` karena
-CodeIgniter 3.1.13 dirilis sebelum PHP 8.2, sehingga pesan _Deprecated_ perlu
-disembunyikan.
-
 ## Catatan
-
-- `router.php` meneruskan semua URL ke `index.php` kecuali file yang benar-benar
-  ada (CSS), sehingga URL bersih seperti `/produk/plushie-naga-mochi` berjalan
-  tanpa `.htaccess`.
 - Konfigurasi di `application/config/development/config.php` otomatis menimpa
   `config.php` bawaan karena `ENVIRONMENT` bernilai `development`.
-- Data katalog masih berupa array di `Katalog_model`. Controller dan view hanya
-  memanggil method model, sehingga saat dipindah ke database cukup isi model yang
-  diganti.
