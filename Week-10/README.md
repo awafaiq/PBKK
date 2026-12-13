@@ -1,3 +1,5 @@
+# Landing Page Aplikasi E-Commerce ShopEase
+
 Tugas Pertemuan 10 - Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
 
 ## Identitas
