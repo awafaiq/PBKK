@@ -1,6 +1,6 @@
 # Hello World dengan Laravel
 
-Tugas Pertemuan 13 — Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
+Tugas Pertemuan 13 - Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
 
 ## Identitas
 
@@ -53,22 +53,22 @@ dan versi PHP (`PHP_VERSION`).
 ## Alur
 
 ```text
-Browser membuka / → route di web.php → view halo.blade.php → HTML dikirim ke browser
+Browser membuka / → route di web.php -> view halo.blade.php -> HTML dikirim ke browser
 ```
 
 ## Dokumentasi Penggunaan
 
 ### 1. Membuat proyek
 
-<!-- Sisipkan screenshot: buat-proyek -->
+<img width="1270" height="420" alt="Screenshot 2026-12-13 081134" src="https://github.com/user-attachments/assets/2fc89d3b-9f65-4f47-969f-b13f94a4e85d" />
 
 ### 2. Menjalankan server
 
-<!-- Sisipkan screenshot: artisan-serve -->
+<img width="871" height="182" alt="Screenshot 2026-12-13 081256" src="https://github.com/user-attachments/assets/33fad79c-8e25-4920-9a20-bb8e365433ce" />
 
 ### 3. Hasil
 
-<!-- Sisipkan screenshot: hasil -->
+<img width="1736" height="691" alt="Screenshot 2026-12-13 081222" src="https://github.com/user-attachments/assets/6d758462-5dd9-4fa2-8a22-32999a19b9c0" />
 
 ## Cara Menjalankan
 
@@ -80,8 +80,7 @@ php artisan serve
 
 Buka `http://127.0.0.1:8000`.
 
-Jika proyek di-clone dari GitHub, folder `vendor/` dan file `.env` tidak ikut,
-jadi siapkan dulu:
+Jika proyek di-clone dari GitHub:
 
 ```bash
 composer install
