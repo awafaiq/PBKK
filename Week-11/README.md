@@ -1,6 +1,6 @@
 # Authentication System ShopEase menggunakan CodeIgniter 3
 
-Tugas Pertemuan 11 — Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
+Tugas Pertemuan 11 - Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
 
 ## Identitas
 
@@ -36,7 +36,7 @@ View.
   - **Staf gudang** → `/staf`: stok menipis, pre-order berjalan, pelanggan baru.
   - **Admin** → `/admin`: jumlah akun per peran, gagal masuk 24 jam, log masuk;
     `/admin/pengguna`: cari & filter pengguna, ubah peran, nonaktifkan/aktifkan akun.
-- **Halaman 403** untuk peran yang tidak berhak. Perubahan peran atau status akun
+- **Halaman 403** untuk user yang tidak memiliki level akses ynag diperlukan. Perubahan peran atau status akun
   langsung berlaku tanpa perlu login ulang.
 - Navbar menampilkan menu akun sesuai peran, dan tombol keranjang berubah menjadi
   **Masuk untuk checkout** bagi tamu.
@@ -55,30 +55,30 @@ File yang ditambahkan atau diubah dari Pertemuan 10:
 
 ```text
 Week-11/
-├── database/skema.sql                   # tabel pengguna & log_masuk
+├── database/skema.sql                  # tabel pengguna & log_masuk
 └── application/
     ├── config/
-    │   ├── akun.php                     # daftar peran, beranda tiap peran, aturan kunci
-    │   ├── autoload.php                 # + database, form_validation, config akun
-    │   ├── routes.php                   # + masuk, daftar, keluar, aksi admin
+    │   ├── akun.php                    # daftar peran, beranda tiap peran, aturan kunci
+    │   ├── autoload.php                # + database, form_validation, config akun
+    │   ├── routes.php                  # + masuk, daftar, keluar, aksi admin
     │   └── development/
-    │       ├── config.php               # + zona waktu WIB, cookie httponly
-    │       └── database.php             # koneksi SQLite
-    ├── core/MY_Controller.php           # + pengguna aktif, wajib_masuk(), wajib_post()
+    │       ├── config.php              # + zona waktu WIB, cookie httponly
+    │       └── database.php            # koneksi SQLite
+    ├── core/MY_Controller.php          # + pengguna aktif, wajib_masuk(), wajib_post()
     ├── controllers/
-    │   ├── Akses.php                    # daftar, masuk, keluar
-    │   ├── Akun.php                     # profil & ganti sandi (semua peran)
-    │   ├── Staf.php                     # dasbor staf (staf, admin)
-    │   ├── Admin.php                    # dasbor & kelola pengguna (admin)
-    │   └── Pasang.php                   # perintah CLI: buat tabel + akun contoh
+    │   ├── Akses.php                   # daftar, masuk, keluar
+    │   ├── Akun.php                    # profil & ganti sandi (semua peran)
+    │   ├── Staf.php                    # dasbor staf (staf, admin)
+    │   ├── Admin.php                   # dasbor & kelola pengguna (admin)
+    │   └── Pasang.php                  # perintah CLI: buat tabel + akun contoh
     ├── models/
     │   ├── Pengguna_model.php
     │   └── Log_masuk_model.php
     └── views/
-        ├── akses/                       # masuk, daftar
+        ├── akses/                      # masuk, daftar
         ├── akun/index.php
         ├── staf/index.php
-        ├── admin/                       # index, pengguna
+        ├── admin/                      # index, pengguna
         └── info/403.php
 ```
 
@@ -158,59 +158,61 @@ bisa dipakai untuk mengalihkan ke situs lain.
 
 ### 1. Membuat tabel & akun contoh
 
-<!-- Sisipkan screenshot: 01-pasang -->
+<img width="597" height="201" alt="Screenshot 2026-12-13 185615" src="https://github.com/user-attachments/assets/8e8f00c0-a981-469b-a1e8-e6f301ed93c4" />
 
 ### 2. Halaman masuk
 
-<!-- Sisipkan screenshot: 02-masuk -->
+<img width="1163" height="532" alt="Screenshot 2026-12-13 185633" src="https://github.com/user-attachments/assets/34c2d3c0-04a1-40ef-9cd1-49dcaf56bd5a" />
 
 ### 3. Sandi salah — sisa percobaan
 
-<!-- Sisipkan screenshot: 03-masuk-salah -->
+<img width="1153" height="576" alt="Screenshot 2026-12-13 185652" src="https://github.com/user-attachments/assets/bd439724-a1da-42bb-b2e7-9ed68cac11ad" />
 
 ### 4. Akun terkunci
 
-<!-- Sisipkan screenshot: 04-terkunci -->
+<img width="1211" height="602" alt="Screenshot 2026-12-13 185728" src="https://github.com/user-attachments/assets/f8d930d1-532c-4bb0-9db8-1edf687b245b" />
 
 ### 5. Registrasi gagal validasi
 
-<!-- Sisipkan screenshot: 05-daftar-gagal -->
+<img width="1187" height="685" alt="Screenshot 2026-12-13 185812" src="https://github.com/user-attachments/assets/8ff4ae17-521e-4dc1-9280-9ef348c2d1ad" />
 
 ### 6. Halaman akun pelanggan
 
-<!-- Sisipkan screenshot: 06-akun -->
+<img width="1177" height="700" alt="Screenshot 2026-12-13 185904" src="https://github.com/user-attachments/assets/7c17c049-4739-4988-964b-d218fc5070af" />
 
 ### 7. Ganti kata sandi gagal
 
-<!-- Sisipkan screenshot: 07-sandi-gagal -->
+<img width="636" height="260" alt="Screenshot 2026-12-13 185943" src="https://github.com/user-attachments/assets/b38ac47e-6447-4ce1-8f74-241c2c5398ab" />
 
 ### 8. Menu akun di navbar
 
-<!-- Sisipkan screenshot: 08-menu-akun -->
+<img width="277" height="178" alt="Screenshot 2026-12-13 190006" src="https://github.com/user-attachments/assets/4a1a52da-43ea-4f61-a0dd-7887c10292be" />
 
 ### 9. Pelanggan membuka halaman admin (403)
 
-<!-- Sisipkan screenshot: 09-403 -->
+<img width="1141" height="415" alt="Screenshot 2026-12-13 190025" src="https://github.com/user-attachments/assets/c468fa89-cf23-43e8-96c4-f55b1cd012a0" />
 
 ### 10. Tamu diarahkan ke login lalu kembali
 
-<!-- Sisipkan screenshot: 10-masuk-lanjut -->
+<img width="1181" height="537" alt="Screenshot 2026-12-13 190106" src="https://github.com/user-attachments/assets/8e58d725-0077-454d-a247-0d5a56d3fa9c" />
+
+<img width="595" height="56" alt="Screenshot 2026-12-13 190109" src="https://github.com/user-attachments/assets/07239cf4-6cb8-42da-9ac2-303fe6871ca0" />
 
 ### 11. Kelola pengguna (admin)
 
-<!-- Sisipkan screenshot: 11-kelola-pengguna -->
+<img width="1158" height="631" alt="Screenshot 2026-12-13 190236" src="https://github.com/user-attachments/assets/a29dffc9-25c9-4bc8-94d1-262abcc542cb" />
 
 ### 12. Dasbor admin & log masuk
 
-<!-- Sisipkan screenshot: 12-dasbor-admin -->
+<img width="1193" height="705" alt="Screenshot 2026-12-13 190256" src="https://github.com/user-attachments/assets/f06cfa22-fb5d-4f02-b9e3-5fdbe77c4710" />
 
 ### 13. Dasbor staf gudang
 
-<!-- Sisipkan screenshot: 13-dasbor-staf -->
+<img width="1201" height="711" alt="Screenshot 2026-12-13 190313" src="https://github.com/user-attachments/assets/295f8ec4-b861-4f0c-8e29-7628071ea556" />
 
 ### 14. Keranjang: masuk untuk checkout
 
-<!-- Sisipkan screenshot: 14-keranjang -->
+<img width="1205" height="532" alt="Screenshot 2026-12-13 194349" src="https://github.com/user-attachments/assets/5555b91e-6158-4d8f-af30-327d7ea1545c" />
 
 ## Cara Menjalankan
 
@@ -229,7 +231,3 @@ untuk mengembalikan database ke kondisi awal.
 
 - File database `application/database/shopease.sqlite` dibuat otomatis dan tidak
   ikut diunggah (diabaikan `.gitignore`).
-- Controller `Pasang` hanya bisa dijalankan dari terminal (`is_cli()`). Jika dibuka
-  dari browser, hasilnya 404.
-- Pesan validasi ditulis dalam bahasa Indonesia langsung di `set_rules()`, sehingga
-  tidak perlu paket bahasa tambahan.
