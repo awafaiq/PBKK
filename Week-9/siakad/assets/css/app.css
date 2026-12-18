@@ -1,0 +1,50 @@
+:root { --biru: #1d4ed8; --biru-tua: #1e3a8a; --biru-gelap: #0f1e3d; --garis: #e4e8f0; }
+body { font-family: "Inter", system-ui, sans-serif; background: #f4f6fb; color: #1f2937; }
+a { color: var(--biru); }
+.btn-biru { background: var(--biru); color: #fff; font-weight: 600; border: 0; }
+.btn-biru:hover { background: var(--biru-tua); color: #fff; }
+.merek { font-weight: 700; font-size: 1.3rem; color: #fff; letter-spacing: -.02em; }
+.merek span { font-weight: 400; color: #93c5fd; margin-left: 4px; }
+.merek-gelap { color: var(--biru-gelap); }
+.merek-gelap span { color: var(--biru); }
+
+.halaman-masuk { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, var(--biru-gelap), var(--biru)); }
+.kartu-masuk { width: 100%; max-width: 380px; background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+
+.kerangka { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; flex-shrink: 0; background: var(--biru-gelap); color: #cbd5e1; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 0; height: 100vh; }
+.profil-mini { display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px; }
+.profil-mini b { color: #fff; display: block; font-size: .9rem; line-height: 1.2; }
+.profil-mini small { color: #94a3b8; font-size: .75rem; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--biru); color: #fff; display: grid; place-items: center; font-weight: 700; flex-shrink: 0; }
+.sidebar .menu { display: block; color: #cbd5e1; text-decoration: none; padding: 9px 12px; border-radius: 10px; font-weight: 500; margin-bottom: 2px; }
+.sidebar .menu:hover { background: rgba(255,255,255,.07); color: #fff; }
+.sidebar .menu.aktif { background: var(--biru); color: #fff; }
+.isi { flex-grow: 1; min-width: 0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; background: #fff; border-bottom: 1px solid var(--garis); padding: 16px 24px; }
+.kartu { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 18px; }
+.kartu-hari-ini { border-color: #f59e0b; box-shadow: 0 0 0 3px #fef3c7; }
+.kotak-angka { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; }
+.kotak-angka span { color: #64748b; font-size: .85rem; }
+.kotak-angka b { font-size: 1.8rem; }
+.baris-sesi { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--garis); }
+.baris-sesi:last-child { border-bottom: 0; }
+.sesi-mini { background: #ecfdf5; color: #065f46; border-radius: 8px; padding: 6px 10px; font-size: .85rem; }
+.kode-besar { font-family: ui-monospace, monospace; font-size: 2.6rem; font-weight: 700; letter-spacing: .25em; color: var(--biru-gelap); }
+.hitung-mundur { font-size: 1.6rem; font-weight: 700; color: #dc2626; font-variant-numeric: tabular-nums; }
+.notif-sesi { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; }
+.notif-sesi.sudah { background: #ecfdf5; border-color: #6ee7b7; }
+.input-kode { font-family: ui-monospace, monospace; font-size: 1.4rem; letter-spacing: .3em; text-transform: uppercase; text-align: center; }
+.sel { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; font-size: .75rem; font-weight: 700; }
+.sel-H { background: #dcfce7; color: #166534; }
+.sel-I { background: #dbeafe; color: #1e40af; }
+.sel-S { background: #fef9c3; color: #854d0e; }
+.sel-A { background: #fee2e2; color: #991b1b; }
+.sel-kosong { color: #94a3b8; }
+.pilih-mhs { display: flex; gap: 10px; align-items: center; border: 1px solid var(--garis); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.pilih-mhs span { display: flex; flex-direction: column; }
+.pilih-mhs small { color: #64748b; }
+.daftar-profil { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+.daftar-profil dt { color: #64748b; font-weight: 500; }
+.daftar-profil dd { margin: 0; }
+@media (max-width: 767.98px) { .kerangka { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; } }

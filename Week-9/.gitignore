@@ -1,0 +1,10 @@
+vendor/
+*/application/cache/sessions/
+*/application/logs/*.php
+*/application/database/*.sqlite
+tokobuah/uploads/produk/*
+!tokobuah/uploads/produk/.gitkeep
+merchhima/storage/bukti/*
+!merchhima/storage/bukti/.gitkeep
+Thumbs.db
+.DS_Store
