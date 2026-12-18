@@ -1,6 +1,6 @@
 # CodeIgniter 3: Tokobuah, SIAKAD Presensi & MerchHima
 
-Tugas Pertemuan 9 — Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
+Tugas Pertemuan 9 - Pemrograman Berbasis Kerangka Kerja (PBKK) 2026
 
 ## Identitas
 
@@ -100,21 +100,23 @@ Akun: `admin` / `staf`, kata sandi `buah2026`.
 Halaman depan menampilkan buah dari database. Pengunjung bisa memfilter berdasarkan
 kategori, mencari nama buah, dan mengurutkan harga atau nama.
 
-<!-- Sisipkan screenshot: t01-katalog -->
+<img width="2557" height="1282" alt="Screenshot 2026-12-18 225625" src="https://github.com/user-attachments/assets/395fad59-a163-4999-9672-47b85e31ba3f" />
 
 #### 2. Login admin
 
 Halaman `/admin` tanpa login diarahkan ke form ini. Username atau sandi yang salah
 memunculkan pesan "Username atau kata sandi salah".
 
-<!-- Sisipkan screenshot: t02-login -->
+<img width="437" height="488" alt="Screenshot 2026-12-18 210753" src="https://github.com/user-attachments/assets/168afb25-e0b1-40d8-814f-b6cde174b4e0" />
+
+<img width="390" height="497" alt="Screenshot 2026-12-18 210814" src="https://github.com/user-attachments/assets/619066e2-20e7-4d1a-be09-2436a0406e59" />
 
 #### 3. Dasbor
 
 Dasbor menampilkan jumlah jenis buah, total stok, nilai stok, produk terbaru, dan buah
 yang perlu diisi ulang.
 
-<!-- Sisipkan screenshot: t03-dasbor -->
+<img width="2363" height="772" alt="Screenshot 2026-12-18 210832" src="https://github.com/user-attachments/assets/70ce3916-4fc1-4865-930b-01bc8c57df1d" />
 
 #### 4. Tambah produk dengan gambar
 
@@ -129,14 +131,16 @@ bawah kolomnya jika aturan berikut dilanggar:
 
 Setelah berhasil, produk baru muncul di daftar beserta gambarnya.
 
-<!-- Sisipkan screenshot: t04-produk-baru -->
+<img width="807" height="563" alt="Screenshot 2026-12-18 225723" src="https://github.com/user-attachments/assets/00262859-aeca-408c-8f50-4edbdf86d004" />
+
+<img width="2363" height="930" alt="Screenshot 2026-12-18 225729" src="https://github.com/user-attachments/assets/7ee6105d-2a33-435c-bb9f-ef773a1317fc" />
 
 #### 5. Hapus produk
 
 Hanya admin yang punya tombol hapus. Akun staf hanya bisa menambah dan mengubah.
 Penghapusan dikonfirmasi lewat modal.
 
-<!-- Sisipkan screenshot: t05-hapus -->
+<img width="2367" height="942" alt="Screenshot 2026-12-18 225736" src="https://github.com/user-attachments/assets/02e0e1d5-9851-4d2c-98fe-3e4b10a6fe9c" />
 
 ---
 
@@ -202,41 +206,41 @@ Admin juga mengelola data mahasiswa, kelas, jadwal, dan peserta. Form-nya divali
 - Jam selesai harus lebih besar dari jam mulai.
 - Kelas dengan nama yang sama untuk satu mata kuliah ditolak.
 
-<!-- Sisipkan screenshot: s01-dasbor-admin -->
+<img width="2557" height="1285" alt="Screenshot 2026-12-18 225839" src="https://github.com/user-attachments/assets/eeb6a5f3-b9ba-41dc-90a2-df945ad9aa64" />
 
-#### 2. Dosen membuka sesi → kode presensi
+#### 2. Dosen membuka sesi dan merilis kode presensi
 
 Dosen memilih kelasnya lalu membuka sesi. Sistem membuat kode 6 karakter dengan
 hitung mundur sesuai durasi yang dipilih.
 
-<!-- Sisipkan screenshot: s02-kode -->
+<img width="2358" height="665" alt="Screenshot 2026-12-18 230016" src="https://github.com/user-attachments/assets/c8c75352-39b2-4e79-a073-542777742b05" />
 
 #### 3. Mahasiswa mengisi presensi
 
 Beranda mahasiswa memberi tahu sesi yang sedang dibuka. Kode yang salah ditolak.
 Mahasiswa yang sudah presensi tidak bisa mengisi dua kali.
 
-<!-- Sisipkan screenshot: s03-presensi-berhasil -->
+<img width="2557" height="732" alt="Screenshot 2026-12-18 230145" src="https://github.com/user-attachments/assets/43f0e0e9-5caa-468c-856a-ccca05b05497" />
 
 #### 4. Daftar hadir & tutup sesi
 
 Dosen melihat siapa yang sudah hadir dan bisa mengubah status menjadi Izin atau Sakit.
 Saat sesi ditutup, peserta yang belum presensi otomatis tercatat Alpa.
 
-<!-- Sisipkan screenshot: s04-daftar-hadir -->
+<img width="2355" height="881" alt="Screenshot 2026-12-18 230234" src="https://github.com/user-attachments/assets/978159cd-24f3-494f-9fe1-d069015b1496" />
 
 #### 5. Rekap kehadiran & status UAS
 
 Rekap menampilkan matriks H/I/S/A per pertemuan dan persentase kehadiran. Mahasiswa
 dengan kehadiran di bawah 75% ditandai tidak layak UAS.
 
-<!-- Sisipkan screenshot: s05-rekap -->
+<img width="2355" height="627" alt="Screenshot 2026-12-18 230254" src="https://github.com/user-attachments/assets/c4fc340b-9d74-4392-8e62-f4a44bb4f705" />
 
 #### 6. Akses ditolak (403)
 
 Mahasiswa yang membuka halaman admin atau dosen mendapat halaman 403.
 
-<!-- Sisipkan screenshot: s06-403 -->
+<img width="380" height="157" alt="Screenshot 2026-12-18 230342" src="https://github.com/user-attachments/assets/9df15723-b875-44e3-acce-19fca5caed03" />
 
 ---
 
@@ -297,14 +301,14 @@ berbeda.
 Katalog menampilkan produk dari batch PO yang sedang dibuka, lengkap dengan hitung
 mundur sampai PO ditutup. Produk dari batch yang sudah ditutup tidak bisa dipesan.
 
-<!-- Sisipkan screenshot: m01-katalog -->
+<img width="1251" height="1027" alt="Screenshot 2026-12-18 230556" src="https://github.com/user-attachments/assets/dfdb3cb4-1f14-4d70-a5ad-69c501b81e51" />
 
 #### 2. Keranjang
 
 Pembeli memilih ukuran S–XXL untuk produk yang memakai ukuran. Keranjang disimpan di
 session lewat library `Keranjang_belanja`.
 
-<!-- Sisipkan screenshot: m02-keranjang -->
+<img width="1142" height="510" alt="Screenshot 2026-12-18 230611" src="https://github.com/user-attachments/assets/77ff6400-c157-459c-896e-32cd6e521654" />
 
 #### 3. Pesanan dibuat & upload bukti
 
@@ -312,28 +316,28 @@ Checkout mewajibkan login. Form daftar divalidasi: email unik, nomor WhatsApp, d
 konfirmasi sandi. Setelah pesanan dibuat, pembeli mengunggah bukti transfer (JPG, PNG,
 atau PDF). Jenis file lain ditolak.
 
-<!-- Sisipkan screenshot: m03-pesanan -->
+<img width="1167" height="506" alt="Screenshot 2026-12-18 230716" src="https://github.com/user-attachments/assets/6faa61fe-2533-4118-9b05-44969570d62e" />
 
 #### 4. Verifikasi pembayaran (admin)
 
 Admin melihat bukti transfer, lalu memverifikasi atau menolaknya. Penolakan wajib
 disertai alasan, dan pembeli bisa mengunggah ulang.
 
-<!-- Sisipkan screenshot: m04-verifikasi -->
+<img width="1388" height="416" alt="Screenshot 2026-12-18 230808" src="https://github.com/user-attachments/assets/2a43f486-81cc-49da-bc34-f7897708a96c" />
 
 #### 5. Rekap produksi + CSV
 
 Rekap produksi berupa tabel jumlah per produk dan ukuran dari pesanan yang sah. Rekap
 ini bisa diunduh sebagai CSV untuk vendor.
 
-<!-- Sisipkan screenshot: m05-rekap -->
+<img width="2372" height="397" alt="Screenshot 2026-12-18 230818" src="https://github.com/user-attachments/assets/444fdd2c-12a5-4be1-a81a-c9b46bbc8e14" />
 
 #### 6. Kelola batch PO & produk
 
 Waktu tutup batch harus setelah waktu buka. Produk yang sudah pernah dipesan tidak
 bisa dihapus.
 
-<!-- Sisipkan screenshot: m06-batch-produk -->
+<img width="2380" height="305" alt="Screenshot 2026-12-18 230829" src="https://github.com/user-attachments/assets/d447cc91-8010-4a5b-af79-d5f5b24b2ba5" />
 
 ---
 
@@ -348,7 +352,7 @@ cd Week-9
 bash siapkan.sh
 ```
 
-`siapkan.sh` menggabungkan file bawaan `application/` CodeIgniter ke tiap aplikasi,
+`siapkan.sh` menggabungkan file `application/` CodeIgniter ke tiap aplikasi,
 menyalin `index.php` dan mengarahkannya ke `../system`, lalu menjalankan
 `php index.php pasang` untuk membuat database ketiga aplikasi.
 
@@ -362,11 +366,3 @@ cd merchhima && php -S localhost:8083 router.php
 
 Untuk mengembalikan database ke kondisi awal, jalankan `php index.php pasang` di
 folder aplikasi tersebut.
-
-## Catatan
-
-- File `.sqlite`, gambar unggahan, bukti transfer, dan sesi tidak ikut diunggah
-  (diatur `.gitignore`).
-- Controller `Pasang` hanya bisa dijalankan dari terminal; dari browser hasilnya 404.
-- Ilustrasi produk MerchHima dibuat dengan SVG sederhana menurut jenis dan warna
-  produk, sehingga tidak memerlukan file gambar.
