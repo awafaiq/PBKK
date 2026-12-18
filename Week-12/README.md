@@ -179,16 +179,16 @@ bisa memproses pesanan dua kali.
 `php index.php pasang` membuat tabel, lalu memindahkan 6 kategori dan 14 produk dari array
 Week 10 ke database.
 
-<!-- Sisipkan screenshot: 01-pasang -->
+<img width="607" height="248" alt="Screenshot 2026-12-18 232729" src="https://github.com/user-attachments/assets/ac132a66-8ab2-492d-9743-b49a3ccc1a13" />
 
-### 2. Read — daftar produk
+### 2. Read - daftar produk
 
 Daftar produk di panel admin dilengkapi pencarian, filter kategori/status, dan pagination
 8 produk per halaman.
 
-<!-- Sisipkan screenshot: 02-read -->
+<img width="1141" height="1016" alt="Screenshot 2026-12-18 232937" src="https://github.com/user-attachments/assets/ddddd664-d85b-4319-a769-02933564f062" />
 
-### 3. Create — tambah produk
+### 3. Create - tambah produk
 
 Form ditolak dan pesan error muncul di bawah kolom jika:
 
@@ -197,38 +197,38 @@ Form ditolak dan pesan error muncul di bawah kolom jika:
 - Tanggal tutup PO tidak diisi untuk produk pre-order.
 - Foto bukan JPG/PNG atau lebih dari 2 MB.
 
-<!-- Sisipkan screenshot: 03-create-form -->
+<img width="1163" height="607" alt="Screenshot 2026-12-18 233124" src="https://github.com/user-attachments/assets/2144f585-7b39-4eb8-85dd-83669f320e40" />
 
 Setelah disimpan, produk baru langsung tampil di toko.
 
-<!-- Sisipkan screenshot: 04-create-berhasil -->
+<img width="1117" height="953" alt="Screenshot 2026-12-18 233217" src="https://github.com/user-attachments/assets/2880bc40-2dc2-4d0f-b6e6-c4a79bcbbb19" />
 
-### 4. Update — ubah produk
+### 4. Update - ubah produk
 
 Form ubah memakai view yang sama dengan form tambah, dan isinya sudah terisi data lama.
 
-<!-- Sisipkan screenshot: 05-update -->
+<img width="1131" height="995" alt="Screenshot 2026-12-18 233238" src="https://github.com/user-attachments/assets/d47a1c0d-7b30-4bee-b4f9-fe35e9f756dc" />
 
-### 5. Delete — hapus produk
+### 5. Delete - hapus produk
 
 Produk yang belum pernah dipesan langsung dihapus. Produk yang sudah pernah dipesan hanya
 dinonaktifkan supaya riwayat pesanan tetap utuh.
 
-<!-- Sisipkan screenshot: 06-delete -->
+<img width="1152" height="1002" alt="Screenshot 2026-12-18 233249" src="https://github.com/user-attachments/assets/129bf7e6-0fc3-405d-b38c-8795a9a9b3cf" />
 
 ### 6. CRUD kategori
 
 Kategori bisa ditambah, diubah, disembunyikan, dan dihapus. Slug yang sudah dipakai ditolak,
 dan kategori yang masih berisi produk tidak bisa dihapus.
 
-<!-- Sisipkan screenshot: 07-kategori -->
+<img width="1137" height="671" alt="image" src="https://github.com/user-attachments/assets/6c128325-f800-48ba-bd55-f214bdf8a017" />
 
 ### 7. Checkout & pesanan pelanggan
 
 Pelanggan memilih alamat dari buku alamat (CRUD alamat), membuat pesanan, lalu mengunggah
 bukti transfer.
 
-<!-- Sisipkan screenshot: 08-checkout -->
+<img width="1157" height="652" alt="Screenshot 2026-12-18 233411" src="https://github.com/user-attachments/assets/89817f9d-1c62-4ed3-8a46-f902536b0fc4" />
 
 ### 8. Proses pesanan sampai selesai
 
@@ -240,7 +240,7 @@ Pesanan melewati beberapa tahap:
 
 Setiap perubahan tercatat di riwayat status.
 
-<!-- Sisipkan screenshot: 09-pesanan-selesai -->
+<img width="1140" height="392" alt="Screenshot 2026-12-18 233455" src="https://github.com/user-attachments/assets/35c2a667-6613-401b-868b-de08af207e29" />
 
 ## Cara Menjalankan
 
@@ -261,12 +261,3 @@ Buka `http://localhost:8080`. Semua akun contoh memakai kata sandi `gacha2026`:
 | Staf gudang | `staf@shopease.test`   |
 | Pelanggan   | `danish@shopease.test` |
 | Pelanggan   | `sari@shopease.test`   |
-
-## Catatan
-
-- `php index.php pasang` menghapus dan membuat ulang semua tabel. Jalankan lagi kapan saja
-  untuk kembali ke data awal.
-- Folder `system/` dan `vendor/`, file database `.sqlite`, session, foto upload, dan bukti
-  transfer tidak ikut di-commit (lihat `.gitignore`).
-- Pembayaran masih berupa transfer manual dengan bukti yang diverifikasi admin. Tidak ada
-  payment gateway.
