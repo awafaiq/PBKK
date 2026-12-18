@@ -1,0 +1,11 @@
+vendor/
+application/cache/sessions/
+application/logs/*.php
+.env
+Thumbs.db
+.DS_Store
+application/database/*.sqlite
+uploads/produk/*
+!uploads/produk/index.html
+storage/bukti/*
+!storage/bukti/index.html
